@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CampusPilot AI</title>
+  <meta name="description" content="CampusPilot AI — a student personal staff agent for hackathons, deadlines, opportunities and academic workflows.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">✦</div>
+        <div>
+          <h1>CampusPilot AI</h1>
+          <p>A3 · Personal staff for everyone</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="active" href="#hero"><span class="ico">⌂</span><span>Overview</span></a>
+        <a href="#workspace"><span class="ico">✎</span><span>Student Inbox</span></a>
+        <a href="#actions"><span class="ico">⚡</span><span>Action Centre</span></a>
+        <a href="#queueSection"><span class="ico">✓</span><span>Approved Queue</span></a>
+      </nav>
+
+      <div class="sidebar-card">
+        <h3>Why this can win</h3>
+        <p>A polished AI agent that solves a real student problem with measurable output.</p>
+        <ul>
+          <li>Converts messy notices into actions.</li>
+          <li>Shows exact evidence, not vague summaries.</li>
+          <li>Keeps a human approval step for trust.</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        Built for Homingo Hack Days · Premium UI preview · Verify every deadline from the original source.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="left">
+          <span class="tag"><span class="dot"></span> <span id="topMode">Student-first workflow</span></span>
+          <span class="tag">No Gmail login needed for the demo</span>
+          <span class="tag">Evidence-backed output</span>
+        </div>
+        <div class="top-actions">
+          <button class="ghost" id="copyPromptBtn">Copy current notice</button>
+          <button class="primary" id="sampleBtn">Load hackathon sample</button>
+        </div>
+      </div>
+
+      <section class="hero" id="hero">
+        <div class="hero-card">
+          <div class="tag" id="modeBadge">Student chief of staff</div>
+          <h2>Less admin. <br>More ambition.</h2>
+          <p>CampusPilot turns college notices, opportunities and admin chaos into a clean plan with deadlines, eligibility notes, next steps, calendar reminders and draft communication — all in a student-friendly interface.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#workspace">Try the workflow</a>
+            <a class="btn" href="#actions">See AI action centre</a>
+          </div>
+          <div class="feature-strip">
+            <div class="quick-card"><strong>Inbox → Plan</strong><span>One paste turns scattered text into an execution plan.</span></div>
+            <div class="quick-card"><strong>Human-in-loop</strong><span>Students approve actions before execution.</span></div>
+            <div class="quick-card"><strong>Proof-first</strong><span>Every action links back to a direct source quote.</span></div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="hero-mini">
+            <h3>Judging alignment</h3>
+            <div class="progress-list">
+              <div class="progress-row"><span><b>Works live on a real problem</b><em>Core workflow ready</em></span><div class="bar"><i style="width:86%"></i></div></div>
+              <div class="progress-row"><span><b>Evidence & measurement</b><em>Metrics built into UI</em></span><div class="bar"><i style="width:78%"></i></div></div>
+              <div class="progress-row"><span><b>Company potential</b><em>Student productivity SaaS</em></span><div class="bar"><i style="width:84%"></i></div></div>
+            </div>
+          </div>
+          <div class="hero-points">
+            <div class="mini-card"><div class="number">3×</div><small>faster than manual notice review (target demo claim)</small></div>
+            <div class="mini-card"><div class="number">1 click</div><small>to add reminders and copy next-step drafts</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <div class="metric"><div class="label">✉ Notices analysed</div><strong id="metricNotices">0</strong><div class="sub" id="metricSub1">Ready to begin</div></div>
+        <div class="metric"><div class="label">⚡ Actions identified</div><strong id="metricActions">0</strong><div class="sub" id="metricSub2">No analysis yet</div></div>
+        <div class="metric"><div class="label">✓ Approved actions</div><strong id="metricApproved">0</strong><div class="sub" id="metricSub3">Waiting for approval</div></div>
+        <div class="metric"><div class="label">🗓 Deadlines captured</div><strong id="metricDeadlines">0</strong><div class="sub" id="metricSub4">Need source details</div></div>
+      </section>
+
+      <section class="workspace" id="workspace">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Student inbox</h3>
+              <p>Paste a notice, hackathon email, internship post or scholarship announcement.</p>
+            </div>
+            <span class="badge">Input</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-box">
+              <label for="profile">Student profile</label>
+              <input id="profile" placeholder="Example: BS Data Science, Year 2, India, prefers remote work">
+              <div class="helper">Use this to help the agent reason about eligibility.</div>
+            </div>
+            <div class="input-box">
+              <label>Smart quick-load</label>
+              <div class="chips">
+                <button class="chip" data-sample="homingo">Hackathon</button>
+                <button class="chip" data-sample="internship">Internship</button>
+                <button class="chip" data-sample="scholarship">Scholarship</button>
+              </div>
+              <div class="helper" style="margin-top:10px">Use built-in samples for the preview, then test real notices after deployment.</div>
+            </div>
+          </div>
+
+          <div class="notice-shell" style="margin-top:14px">
+            <label for="notice">Notice or email content</label>
+            <textarea id="notice" placeholder="Paste your notice here. Example: deadline, prize, eligibility, required documents, instructions..."></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="runBtn">Analyse with CampusPilot</button>
+            <button id="sampleBtn2" class="ghost" data-sample="homingo" onclick="document.getElementById('sampleBtn').click()">Load sample</button>
+          </div>
+          <div class="status" id="status"></div>
+
+          <div class="sample-grid">
+            <div class="sample-tile" data-sample="homingo"><strong>Hackathon notice</strong><span>Prize, deadline, GitHub repo, video submission</span></div>
+            <div class="sample-tile" data-sample="internship"><strong>Internship opportunity</strong><span>Application deadline, stipend and profile fit</span></div>
+            <div class="sample-tile" data-sample="scholarship"><strong>Scholarship notice</strong><span>Eligibility criteria and required documents</span></div>
+          </div>
+        </div>
+
+        <div class="insights">
+          <div class="panel rail-card">
+            <h4>Live insight rail</h4>
+            <div class="legend">
+              <div class="legend-row"><i style="background:linear-gradient(135deg,#7c5cff,#a78bfa)"></i><span>Notices processed</span><strong id="sourceCount">0</strong></div>
+              <div class="legend-row"><i style="background:linear-gradient(135deg,#31d0ff,#7dd3fc)"></i><span>Tasks surfaced</span><strong id="taskCount">0</strong></div>
+              <div class="legend-row"><i style="background:linear-gradient(135deg,#22c55e,#86efac)"></i><span>Approved actions</span><strong id="approvedCount">0</strong></div>
+              <div class="legend-row"><i style="background:linear-gradient(135deg,#facc15,#fde68a)"></i><span>Exact evidence quotes</span><strong id="evidenceCount">0</strong></div>
+            </div>
+          </div>
+
+          <div class="panel rail-card">
+            <h4>Upcoming timeline</h4>
+            <div class="timeline" id="timeline"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="actions" style="margin-top:18px">
+        <div class="panel-head">
+          <div>
+            <h3>AI action centre</h3>
+            <p>Structured, stylish and student-friendly. Review, approve and export what matters.</p>
+          </div>
+          <span class="badge">Output</span>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-filter="all">All actions</button>
+          <button class="tab" data-filter="high">High priority</button>
+          <button class="tab" data-filter="medium">Medium priority</button>
+          <button class="tab" data-filter="approved">Approved only</button>
+        </div>
+        <div class="results-wrap" id="results"></div>
+      </section>
+
+      <section class="panel" id="queueSection" style="margin-top:18px">
+        <div class="panel-head">
+          <div>
+            <h3>Approved queue</h3>
+            <p>This becomes the student's execution dashboard after review.</p>
+          </div>
+          <span class="badge">Ready to act</span>
+        </div>
+        <div id="queue"></div>
+      </section>
+
+      <div class="footer-note">CampusPilot AI · Prototype for Homingo Hack Days 2026 · Rotate exposed API keys before public submission.</div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
