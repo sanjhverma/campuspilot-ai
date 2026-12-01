@@ -26,8 +26,8 @@
       </nav>
 
       <div class="sidebar-card">
-        <h3>Why this can win</h3>
-        <p>A polished AI agent that solves a real student problem with measurable output.</p>
+        <h3>Your student toolkit</h3>
+        <p>Keep your opportunities, deadlines and next steps organised.</p>
         <ul>
           <li>Converts messy notices into actions.</li>
           <li>Shows exact evidence, not vague summaries.</li>
@@ -36,7 +36,7 @@
       </div>
 
       <div class="sidebar-footer">
-        Built for Homingo Hack Days · Premium UI preview · Verify every deadline from the original source.
+        Built for Homingo Hack Days · Personal workspace · Verify every deadline from the original source.
       </div>
     </aside>
 
@@ -44,7 +44,7 @@
       <div class="topbar">
         <div class="left">
           <span class="tag"><span class="dot"></span> <span id="topMode">Student-first workflow</span></span>
-          <span class="tag">No Gmail login needed for the demo</span>
+          <span class="tag">Paste notices securely — avoid private details</span>
           <span class="tag">Evidence-backed output</span>
         </div>
         <div class="top-actions">
@@ -71,15 +71,15 @@
 
         <div class="hero-side">
           <div class="hero-mini">
-            <h3>Judging alignment</h3>
+            <h3>Your progress</h3>
             <div class="progress-list">
-              <div class="progress-row"><span><b>Works live on a real problem</b><em>Core workflow ready</em></span><div class="bar"><i style="width:86%"></i></div></div>
-              <div class="progress-row"><span><b>Evidence & measurement</b><em>Metrics built into UI</em></span><div class="bar"><i style="width:78%"></i></div></div>
-              <div class="progress-row"><span><b>Company potential</b><em>Student productivity SaaS</em></span><div class="bar"><i style="width:84%"></i></div></div>
+              <div class="progress-row"><span><b>Actions reviewed</b><em>0</em></span><div class="bar"><i style="width:0%"></i></div></div>
+              <div class="progress-row"><span><b>Source-backed actions</b><em>0</em></span><div class="bar"><i style="width:0%"></i></div></div>
+              <div class="progress-row"><span><b>Tasks completed</b><em>0</em></span><div class="bar"><i style="width:0%"></i></div></div>
             </div>
           </div>
           <div class="hero-points">
-            <div class="mini-card"><div class="number">3×</div><small>faster than manual notice review (target demo claim)</small></div>
+            <div class="mini-card"><div class="number" id="latency">—</div><small>Latest analysis time (seconds)</small></div>
             <div class="mini-card"><div class="number">1 click</div><small>to add reminders and copy next-step drafts</small></div>
           </div>
         </div>
@@ -115,20 +115,20 @@
                 <button class="chip" data-sample="internship">Internship</button>
                 <button class="chip" data-sample="scholarship">Scholarship</button>
               </div>
-              <div class="helper" style="margin-top:10px">Use built-in samples for the preview, then test real notices after deployment.</div>
+              <div class="helper" style="margin-top:10px">Try a sample or paste your own notice.</div>
             </div>
           </div>
 
           <div class="notice-shell" style="margin-top:14px">
             <label for="notice">Notice or email content</label>
-            <textarea id="notice" placeholder="Paste your notice here. Example: deadline, prize, eligibility, required documents, instructions..."></textarea>
+            <textarea maxlength="12000" id="notice" placeholder="Paste your notice here. Example: deadline, prize, eligibility, required documents, instructions..."></textarea>
           </div>
 
           <div class="actions">
             <button class="primary" id="runBtn">Analyse with CampusPilot</button>
             <button id="sampleBtn2" class="ghost" data-sample="homingo" onclick="document.getElementById('sampleBtn').click()">Load sample</button>
           </div>
-          <div class="status" id="status"></div>
+          <div class="status" id="status" role="status"></div><label><input type="checkbox" id="saveLocal" style="width:auto"> Save tasks on this device (avoid private information)</label><button id="clearSaved" class="ghost">Clear workspace</button>
 
           <div class="sample-grid">
             <div class="sample-tile" data-sample="homingo"><strong>Hackathon notice</strong><span>Prize, deadline, GitHub repo, video submission</span></div>
@@ -180,10 +180,10 @@
           </div>
           <span class="badge">Ready to act</span>
         </div>
-        <div id="queue"></div>
+        <div id="queue"></div><h3 style="margin-top:24px">Your daily planner</h3><div id="planner"></div>
       </section>
 
-      <div class="footer-note">CampusPilot AI · Prototype for Homingo Hack Days 2026 · Rotate exposed API keys before public submission.</div>
+      <div class="footer-note">CampusPilot AI · Prototype for Homingo Hack Days 2026 · Review source notices before taking action.</div>
     </main>
   </div>
 

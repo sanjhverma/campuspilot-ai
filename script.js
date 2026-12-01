@@ -2,6 +2,8 @@ const $ = (id) => document.getElementById(id);
 const state = {
   tasks: [],
   approved: [],
+  completed: [],
+  latency: null,
   noticesAnalyzed: 0,
   offline: location.protocol === 'file:',
   activeFilter: 'all'
@@ -90,7 +92,8 @@ function urgencyLabel(deadline) {
   if (!deadline || !Number.isFinite(Date.parse(deadline))) return 'No exact date';
   const diff = new Date(deadline).getTime() - Date.now();
   const days = Math.ceil(diff / 86400000);
-  if (days <= 0) return 'Today / overdue';
+  if (diff < 0) return 'Overdue';
+  if (diff < 86400000) return 'Due within 24 hours';
   if (days === 1) return '1 day left';
   if (days <= 7) return `${days} days left`;
   return `${days} days left`;
@@ -146,7 +149,7 @@ function renderMetrics() {
   animateValue($('metricNotices'), Number($('metricNotices').textContent || 0), state.noticesAnalyzed);
   animateValue($('metricActions'), Number($('metricActions').textContent || 0), state.tasks.length);
   animateValue($('metricApproved'), Number($('metricApproved').textContent || 0), approvals);
-  animateValue($('metricDeadlines'), Number($('metricDeadlines').textContent || 0), deadlines || opportunities);
+  animateValue($('metricDeadlines'), Number($('metricDeadlines').textContent || 0), deadlines);
   $('metricSub1').textContent = state.noticesAnalyzed ? 'Updated now' : 'Ready to begin';
   $('metricSub2').textContent = state.tasks.length ? 'Actionable items identified' : 'No analysis yet';
   $('metricSub3').textContent = approvals ? 'Ready for execution' : 'Waiting for approval';
@@ -200,8 +203,8 @@ function renderActionCenter() {
       ${task.draft ? `<div class="proof-card"><b>Draft communication</b><blockquote>${escapeHtml(task.draft)}</blockquote></div>` : ''}
       <div class="result-actions">
         <button class="primary" ${approved ? 'disabled' : ''} data-action="approve" data-index="${actualIndex}">${approved ? 'Approved' : 'Approve action'}</button>
-        ${task.deadline ? `<button data-action="calendar" data-index="${actualIndex}">Download reminder</button>` : ''}
-        ${task.draft ? `<button data-action="copy-draft" data-index="${actualIndex}">Copy draft</button>` : ''}
+        ${approved && task.deadline ? `<button data-action="calendar" data-index="${actualIndex}">Download reminder</button>` : ''}
+        ${approved && task.draft ? `<button data-action="copy-draft" data-index="${actualIndex}">Copy draft</button>` : ''}
       </div>`;
     target.appendChild(card);
   });
@@ -231,7 +234,7 @@ function renderQueue() {
     const div = document.createElement('div');
     div.className = 'queue-card';
     div.innerHTML = `
-      <b>${escapeHtml(task.title)}</b>
+      <b>${escapeHtml(task.title)}</b><label><input style="width:auto" type="checkbox" data-complete="${i}" ${state.completed.includes(i)?"checked":""}> Completed</label>
       <div style="color:var(--soft);margin-bottom:10px">${escapeHtml(formatDeadline(task.deadline))}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         ${task.deadline ? `<button data-q="calendar" data-index="${i}">Calendar</button>` : ''}
@@ -240,6 +243,7 @@ function renderQueue() {
     wrap.appendChild(div);
   });
   q.appendChild(wrap);
+  q.querySelectorAll('[data-complete]').forEach(c=>c.onchange=()=>{const i=Number(c.dataset.complete);state.completed=c.checked?[...new Set([...state.completed,i])]:state.completed.filter(x=>x!==i);render()});
   q.querySelectorAll('button[data-q]').forEach(btn => {
     const i = Number(btn.dataset.index);
     btn.onclick = () => btn.dataset.q === 'calendar' ? downloadCalendar(state.tasks[i]) : copyText(state.tasks[i].draft, 'Draft copied from approved queue.');
@@ -279,6 +283,8 @@ function render() {
   renderQueue();
   renderTimeline();
   renderInsights();
+  renderPlanner();
+  persist();
 }
 
 function escapeHtml(str = '') {
@@ -316,7 +322,8 @@ async function analyseNotice() {
       if (!matches) {
         throw new Error('Offline preview supports the built-in samples only. Deploy the app to analyse custom notices with live AI.');
       }
-      data = { tasks: fixture };
+      const k=Object.keys(sampleNotices).find(k=>sampleNotices[k].notice===notice);
+      data={tasks:k==='homingo'?fixture:k==='internship'?[{title:'Apply for sample internship',category:'Internship',priority:'Medium',deadline:null,eligibility:'Check graduation year and availability',evidence:'Apply by 10 Dec 2026.',steps:['Prepare resume and cover note','Confirm application time and timezone'],draft:'Hello, I am interested in the internship. Could you confirm the application deadline time?'}]:[{title:'Prepare scholarship application',category:'Scholarship',priority:'Medium',deadline:'2026-12-14T17:00:00+05:30',eligibility:'CGPA and income need verification',evidence:'Last date: 14 December 2026, 5 PM IST.',steps:['Verify eligibility','Gather documents and write essay'],draft:''}]};
     } else {
       const res = await fetch('/api/agent', {
         method: 'POST',
@@ -327,8 +334,8 @@ async function analyseNotice() {
       if (!res.ok) throw new Error(data.error || 'Request failed');
     }
     if (!Array.isArray(data.tasks)) throw new Error('Invalid AI response.');
-    state.tasks = data.tasks;
-    state.approved = [];
+    state.tasks.push(...data.tasks.map(t=>({...t,evidence:typeof t.evidence==='string'&&notice.includes(t.evidence)?t.evidence:''})));
+    state.latency=((performance.now()-start)/1000).toFixed(2);
     state.noticesAnalyzed += 1;
     state.activeFilter = 'all';
     render();
@@ -353,6 +360,9 @@ function attachEvents() {
   }));
 }
 
-setModeBadge();
-attachEvents();
-render();
+function persist(){try{if($('saveLocal').checked)localStorage.setItem('campuspilot-v2',JSON.stringify({tasks:state.tasks,approved:state.approved,completed:state.completed,noticesAnalyzed:state.noticesAnalyzed,latency:state.latency}));else localStorage.removeItem('campuspilot-v2')}catch{}}
+function renderPlanner(){const n=state.tasks.length;const values=[state.approved.length,state.tasks.filter(t=>t.evidence).length,state.completed.length];document.querySelectorAll('.progress-row').forEach((r,i)=>{r.querySelector('em').textContent=values[i]+'/'+n;r.querySelector('i').style.width=(n?100*values[i]/n:0)+'%'});$('latency').textContent=state.latency||'—';const pending=state.approved.filter(i=>!state.completed.includes(i)).map(i=>state.tasks[i]).sort((a,b)=>(Date.parse(a.deadline)||Infinity)-(Date.parse(b.deadline)||Infinity));const conflicts=pending.filter((t,i)=>t.deadline&&pending.some((u,j)=>j!==i&&u.deadline&&Math.abs(Date.parse(t.deadline)-Date.parse(u.deadline))<3600000));$('planner').innerHTML=(conflicts.length?'<p class="pill high">Some approved deadlines are within one hour. Review your schedule.</p>':'')+(pending.length?pending.map(t=>`<div class="queue-card"><b>${escapeHtml(t.title)}</b>${escapeHtml(formatDeadline(t.deadline))}<p>${escapeHtml((t.steps||[])[0]||'Review original notice')}</p></div>`).join(''):'<p class="helper">Approve an action to add it to your planner.</p>')}
+try{const saved=JSON.parse(localStorage.getItem('campuspilot-v2')||'null');if(saved&&Array.isArray(saved.tasks)){Object.assign(state,saved);$('saveLocal').checked=true}}catch{}
+$('saveLocal').onchange=persist;
+$('clearSaved').onclick=()=>{if(confirm('Clear all tasks and saved workspace data?')){state.tasks=[];state.approved=[];state.completed=[];state.noticesAnalyzed=0;state.latency=null;render()}};
+setModeBadge();attachEvents();render();

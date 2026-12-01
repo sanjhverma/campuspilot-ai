@@ -36,3 +36,6 @@ If an API key was ever shown in screenshots or chat, **rotate it before public s
 - Offline mode only supports bundled samples.
 - Measured evaluation results are **not included yet** and should be added before final submission.
 - The public API has no authentication or durable rate-limiting yet.
+
+## v2
+Sequential notice ingestion accumulates tasks in one workspace. Optional browser-local saving, completion tracking, deadline proximity warnings, and a sorted approved-task planner. Latest response time and progress are actual UI state, not evaluation claims. No background monitoring or cloud sync. Public API protection and benchmark evaluation remain outstanding.
