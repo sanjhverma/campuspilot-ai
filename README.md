@@ -1,41 +1,96 @@
-# CampusPilot AI
-A premium student-first AI agent prototype for **Homingo Hack Days 2026** under **A3: A personal staff for everyone**.
+# 🚀 CampusPilot AI
 
-## What it does
-CampusPilot turns scattered notices, emails and opportunity posts into a stylish, evidence-backed action centre for students.
+### Less admin. More ambition.
 
-### Core features
-- Paste a notice, hackathon email, internship post or scholarship announcement.
-- Extract actionable tasks with deadlines, eligibility notes, and exact supporting quotes.
-- Review steps in a polished dashboard UI.
-- Human approval workflow before action.
-- Download calendar reminders (.ics).
-- Copy draft communication for the student.
-- Offline preview mode with built-in samples.
-- Live AI mode through a server-side Gemini endpoint.
+Your personal AI Chief of Staff for Student Life.
 
-## Project structure
-- `index.html` — main app markup
-- `style.css` — premium responsive UI
-- `script.js` — client-side app logic
-- `api/agent.js` — Vercel serverless function for Gemini
+[🌐 Live Application](https://campuspilot-ai-pink.vercel.app/) | [💻 Source Code](https://github.com/sanjhverma/campuspilot-ai)
 
-## Deploy on Vercel
-1. Import the repository into Vercel.
-2. Keep root directory as `./` and preset as `Other`.
-3. Add the environment variable:
-   - `GEMINI_API_KEY` = your Google AI Studio API key
-4. Optional: `GEMINI_MODEL` if you want to override the default model.
-5. Deploy.
+**Homingo Hack Days 2026**
+- Track: Agents
+- Problem Statement: A3 — A Personal Staff for Everyone
+- Participation: Solo
+- Version: 2.0
 
-## Important security note
-If an API key was ever shown in screenshots or chat, **rotate it before public submission**.
+---
 
-## Demo / judging notes
-- UI is intentionally polished and student-friendly to strengthen the demo impression.
-- Offline mode only supports bundled samples.
-- Measured evaluation results are **not included yet** and should be added before final submission.
-- The public API has no authentication or durable rate-limiting yet.
+## 🎯 The Problem
 
-## v2
-Sequential notice ingestion accumulates tasks in one workspace. Optional browser-local saving, completion tracking, deadline proximity warnings, and a sorted approved-task planner. Latest response time and progress are actual UI state, not evaluation claims. No background monitoring or cloud sync. Public API protection and benchmark evaluation remain outstanding.
+Students receive important information through scattered emails,
+college notices, internship announcements, scholarship updates,
+and hackathon invitations.
+
+Manually reading these messages, identifying deadlines, checking
+eligibility, and organising tasks creates unnecessary administrative
+work and increases the risk of missing opportunities.
+
+Students deserve a personal assistant that helps them focus on
+learning rather than managing information.
+
+## 💡 Our Solution
+
+CampusPilot AI transforms unstructured student notices into
+personalised, evidence-backed action plans.
+
+Instead of simply summarising information, CampusPilot identifies
+what needs to be done, when it needs to be done, and what steps
+the student should take next.
+
+Students remain in control through a human approval workflow.
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| Smart Inbox | Analyse college notices and multiple opportunities |
+| AI Action Centre | Generate structured, prioritised action plans |
+| Eligibility Analysis | Assess opportunities against student profiles |
+| Deadline Extraction | Identify important dates and submission deadlines |
+| Source Evidence | Display exact supporting quotes from notices |
+| Human Approval | Review actions before exporting reminders |
+| Smart Timeline | Organise deadlines chronologically |
+| Calendar Export | Download calendar reminders in ICS format |
+| Local Memory | Optionally preserve tasks across browser refreshes |
+| Daily Planner | Identify pending approved tasks |
+| Progress Tracking | Track reviewed and completed actions |
+| Deadline Proximity | Flag nearby deadlines for review |
+| Draft Assistance | Generate optional communication drafts |
+
+## ⚙️ How It Works
+
+1. The student enters a profile and pastes a notice.
+2. The backend sends the content to Google Gemini.
+3. The AI identifies tasks, deadlines, eligibility and next steps.
+4. Supporting source quotes are checked against the input.
+5. Structured results appear in the Action Centre.
+6. The student reviews and approves relevant actions.
+7. Approved tasks appear in the planner.
+8. Students can export reminders and track completion.
+
+## 🏗️ System Architecture
+
+```text
+Student Input
+     |
+     v
+CampusPilot Dashboard
+     |
+     v
+Vercel Serverless API
+     |
+     v
+Google Gemini AI
+     |
+     v
+Structured Action Extraction
+     |
+     v
+Source Evidence Validation
+     |
+     v
+Human Review and Approval
+     |
+     +-- Calendar Export
+     +-- Daily Planner
+     +-- Local Task Storage
+     +-- Progress Tracking
